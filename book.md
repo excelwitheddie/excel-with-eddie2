@@ -29,7 +29,7 @@ description: Book personalized Excel tutoring sessions. One-on-one or small grou
         to your workflow, goals, and skill level.
       </p>
 
-      <a href="/book" class="service-btn">Book a 1-on-1 Session</a>
+      <a href="/contact/" class="service-btn">Book a 1-on-1 Session</a>
     </div>
 
     <!-- SMALL GROUP -->
