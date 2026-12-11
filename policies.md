@@ -35,7 +35,7 @@ Payment is accepted securely through Stripe.
 A session is considered confirmed once payment is completed.
 
 ### Cancellation Policy
-- Cancellations made **more than 24 hours** before the session may be rescheduled once at no cost.  
+- Cancellations made **more than 24 hours** before the session receive a **full refund**, or may be rescheduled once at no cost.  
 - Cancellations made **within 24 hours**, or any no-show, are **non-refundable**.
 
 ### Late Arrivals
