@@ -106,17 +106,17 @@ permalink: /excel-tutoring/
   <div class="pricing-grid" style="text-align:center; margin-top:20px;">
     <div class="pricing-card">
       <h3>Single Session</h3>
-      <p class="price">$70 / 1 hour</p>
+      <p class="price">$60 / 1 hour</p>
     </div>
 
     <div class="pricing-card featured">
       <h3>3-Session Package</h3>
-      <p class="price">$175 / 3 hours</p>
+      <p class="price">$155 / 3 hours</p>
     </div>
 
     <div class="pricing-card">
       <h3>10-Session Bundle</h3>
-      <p class="price">$550 / 10 hours</p>
+      <p class="price">$475 / 10 hours</p>
     </div>
   </div>
 
