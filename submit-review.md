@@ -65,3 +65,10 @@ You’ll receive a structured review within 1–2 business days.
   <option value="Prepare for presentation or sharing">Prepare for presentation or sharing</option>
   <option value="General optimization">General optimization</option>
 </select>
+
+  <input type="hidden" name="_next" value="/thanks-review/">
+
+  <button type="submit" class="quiz-btn">Submit for Review</button>
+</form>
+
+</section>
