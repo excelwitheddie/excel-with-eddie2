@@ -19,7 +19,29 @@
   gtag('config', 'G-7VLV7WNH6Z');
 </script>
 
-<meta name="description" content="{{ page.description }}">
+{% assign seo_description = page.description | default: site.description %}
+{% if page.title contains "Excel with Eddie" %}{% assign seo_title = page.title %}{% else %}{% assign seo_title = page.title | append: " | Excel with Eddie" %}{% endif %}
+{% assign canonical_url = site.url | append: page.url %}
+{% assign share_image = page.image | default: "/assets/images/logo-hero.png" %}
+{% unless share_image contains "://" %}{% assign share_image = site.url | append: share_image %}{% endunless %}
+<meta name="description" content="{{ seo_description | escape }}">
+{% if page.noindex %}<meta name="robots" content="noindex">
+{% else %}<link rel="canonical" href="{{ canonical_url }}">
+<meta property="og:title" content="{{ seo_title | escape }}">
+<meta property="og:description" content="{{ seo_description | escape }}">
+<meta property="og:url" content="{{ canonical_url }}">
+<meta property="og:type" content="{% if page.url contains '/resources/' and page.url != '/resources/' %}article{% else %}website{% endif %}">
+<meta property="og:image" content="{{ share_image }}">
+<meta property="og:site_name" content="Excel with Eddie">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{ seo_title | escape }}">
+<meta name="twitter:description" content="{{ seo_description | escape }}">
+<meta name="twitter:image" content="{{ share_image }}">
+{% endif %}
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/images/favicon/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/assets/images/favicon/favicon-16x16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/images/favicon/apple-touch-icon.png">
 
 <link rel="stylesheet" href="/assets/css/style.css">
 
