@@ -5,7 +5,6 @@ title: "Excel with Eddie | Reliable Spreadsheet Solutions"
 description: "I help growing businesses fix broken spreadsheets, automate reporting, and build Excel systems they can trust."
 body_class: home
 ---
-
 <section class="hero">
 
   <!-- Logo and Contact Banner -->
