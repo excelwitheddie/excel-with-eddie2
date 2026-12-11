@@ -21,11 +21,31 @@ This free guide includes shortcuts for:
 - Power Query
 - Eddie's shortcuts to memorize first
 
-<a href="/assets/downloads/Excel_with_Eddie_Keyboard_Shortcuts_Cheat_Sheet_Final.pdf"
-   class="btn"
-   download>
-   Download the Free Cheat Sheet
-</a>
+<form
+  class="contact-form"
+  action="https://api.web3forms.com/submit"
+  method="POST"
+  accept-charset="UTF-8"
+>
+  <div class="contact-row">
+    <input type="text" name="name" placeholder="Your Name (optional)" autocomplete="name">
+    <input type="email" name="email" placeholder="Your Email" autocomplete="email" required>
+  </div>
+
+  <input type="hidden" name="access_key" value="c7f68a34-fbae-498c-a806-fcae2002825a">
+  <input type="hidden" name="subject" value="Cheat sheet download">
+  <input type="hidden" name="from_name" value="ExcelWithEddie.com">
+  <input type="hidden" name="redirect" value="https://excelwitheddie.com/cheat-sheet-download/">
+
+  <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none;">
+
+  <button type="submit" class="quiz-btn">Get the Free Cheat Sheet</button>
+
+  <p style="margin-top:14px; font-size:0.95rem;">
+    Enter your email and the download is yours right away.
+    I'll only email you about Excel tips and sessions.
+  </p>
+</form>
 
 ## Learn a few at a time
 
