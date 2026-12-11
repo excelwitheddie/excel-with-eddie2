@@ -20,7 +20,7 @@ You’ll receive a structured review within 1–2 business days.
 <hr style="margin:40px 0;">
 
 <form
-  action="https://formspree.io/f/xkorakaq"
+  action="https://api.web3forms.com/submit"
   method="POST"
   enctype="multipart/form-data"
   accept-charset="UTF-8"
@@ -66,7 +66,11 @@ You’ll receive a structured review within 1–2 business days.
   <option value="General optimization">General optimization</option>
 </select>
 
-  <input type="hidden" name="_next" value="/thanks-review/">
+  <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+  <input type="hidden" name="subject" value="New spreadsheet review request from ExcelWithEddie.com">
+  <input type="hidden" name="from_name" value="ExcelWithEddie.com">
+  <input type="hidden" name="redirect" value="https://excelwitheddie.com/thanks-review/">
+  <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none;">
 
   <button type="submit" class="quiz-btn">Submit for Review</button>
 </form>
