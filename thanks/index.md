@@ -2,6 +2,7 @@
 layout: default
 title: Thanks! Message Received
 permalink: /thanks/
+sitemap: false
 description: Thanks for reaching out to Excel with Eddie. I’ll be in touch shortly to help with your Excel questions or tutoring needs.
 ---
 
