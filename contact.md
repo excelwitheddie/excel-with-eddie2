@@ -23,7 +23,7 @@ permalink: /contact/
   <form
     id="contactForm"
     class="contact-form"
-    action="https://formspree.io/f/xkorakaq"
+    action="https://api.web3forms.com/submit"
     method="POST"
     accept-charset="UTF-8"
     novalidate
@@ -35,16 +35,11 @@ permalink: /contact/
 
     <textarea name="message" placeholder="How can I help you?" rows="6" required></textarea>
 
-    <input type="hidden" name="_subject" value="New message from ExcelWithEddie.com">
+    <input type="hidden" name="access_key" value="YOUR_WEB3FORMS_ACCESS_KEY">
+    <input type="hidden" name="subject" value="New message from ExcelWithEddie.com">
+    <input type="hidden" name="from_name" value="ExcelWithEddie.com">
 
-    <input
-      type="text"
-      name="_gotcha"
-      tabindex="-1"
-      autocomplete="off"
-      aria-hidden="true"
-      style="position:absolute;left:-9999px;opacity:0;height:0;width:0;"
-    >
+    <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" aria-hidden="true" style="display:none;">
 
     <button type="submit" class="quiz-btn">Send Message</button>
 
@@ -101,7 +96,7 @@ permalink: /contact/
         try { data = await res.json(); } catch (_) {}
 
         setStatus(
-          data && data.error ? data.error : "Something went wrong. Please try again.",
+          data && (data.message || data.error) ? (data.message || data.error) : "Something went wrong. Please try again.",
           "#b00020"
         );
       } catch (err) {
