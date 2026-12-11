@@ -1,3 +1,4 @@
+
 ---
 layout: default
 title: "Excel with Eddie | Reliable Spreadsheet Solutions"
@@ -6,11 +7,28 @@ body_class: home
 ---
 
 <section class="hero">
-  <img
-    class="hero-logo"
-    src="/assets/images/logo-hero.png"
-    alt="Excel with Eddie logo"
-  />
+
+  <!-- Logo and Contact Banner -->
+  <div class="hero-brand-row">
+
+    <img
+      class="hero-logo"
+      src="/assets/images/logo-hero.png"
+      alt="Excel with Eddie logo"
+    />
+
+    <a
+      href="/contact/"
+      class="hero-cta-banner"
+      aria-label="Contact Eddie now for Excel help"
+    >
+      <img
+        src="/assets/images/cta-banner-stuck-in-excel.png"
+        alt="Stuck in Excel? Let's get it fixed fast. Click to Contact Eddie Now!"
+      />
+    </a>
+
+  </div>
 
   <h1>Hire an Excel Expert for Reliable Spreadsheet Solutions</h1>
 
@@ -22,7 +40,9 @@ body_class: home
     <a href="/services" class="cta-btn">Fix My Spreadsheet</a>
     <a href="/services" class="cta-btn">Automate My Reporting</a>
   </div>
+
 </section>
+
 
 <section class="section">
   <h2>Hire an Excel Expert Online</h2>
