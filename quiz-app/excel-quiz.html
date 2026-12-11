@@ -102,6 +102,14 @@
     .tier-dialog-actions .btn{min-height:44px}
     .tier-dialog-actions .primary{background:var(--green);border-color:var(--green);color:#fff}
     .tier-dialog-actions .primary:hover,.tier-dialog-actions .primary:focus-visible{background:var(--green-strong);border-color:var(--green-strong);color:#fff}
+    #quiz-app.playing{padding-top:14px}
+    #quiz-app.playing .intro,#quiz-app.playing .instructions,#quiz-app.playing .tier-tabs{display:none}
+    .play-bar{display:flex;align-items:center;gap:16px;margin:0 0 14px;padding:12px 16px;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:0 8px 26px rgba(27,47,34,.06)}
+    .play-bar-tier{font-weight:800;font-size:.92rem;white-space:nowrap}
+    .play-bar-score{color:var(--muted);font-size:.85rem;white-space:nowrap}
+    .play-bar-score strong{color:var(--ink);font-family:'IBM Plex Mono',monospace}
+    .play-progress{flex:1;margin-top:0;background:var(--line)}
+    .play-progress>span{background:var(--green)}
     .workspace{display:grid;grid-template-columns:240px minmax(0,1fr);gap:18px;align-items:start}
     .lesson-nav{background:var(--panel);border:1px solid var(--line);padding:12px;border-radius:14px;position:sticky;top:16px;box-shadow:0 8px 26px rgba(27,47,34,.06)}
     .nav-title{padding:8px 10px 12px;font-size:.72rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
@@ -129,9 +137,9 @@
     .cell:last-child{border-right:0}
     .letters .cell,.rownum{background:var(--green-soft);color:var(--green-strong);text-align:center;font-weight:700}
     .header-cell{font-weight:700;background:var(--panel-2)}
-    .cell[data-ref]{cursor:cell;position:relative;transition:background .1s,color .1s}
-    .sheet.selecting .cell[data-ref]{cursor:crosshair}
-    .sheet.selecting .cell[data-ref]:hover{background:var(--green-soft)}
+    .cell[data-ref]{cursor:pointer;position:relative;transition:background .1s,color .1s}
+    .cell[data-ref]:hover{background:var(--green-soft);box-shadow:inset 0 0 0 2px var(--green)}
+    .cell[data-ref]:focus-visible{outline:2px solid var(--green);outline-offset:-2px}
     .cell.range-selected{background:var(--mint)!important;color:var(--navy);box-shadow:inset 0 0 0 1px var(--green)}
     .cell.range-anchor::after{content:"";position:absolute;inset:3px;border:2px solid var(--green);pointer-events:none}
     .cell.target-cell{background:var(--amber-soft);box-shadow:inset 0 0 0 2px var(--amber);font-weight:700}
@@ -158,12 +166,13 @@
     .feedback-icon{width:25px;height:25px;display:grid;place-items:center;border:1px solid currentColor;border-radius:50%;font-weight:800}
     .feedback strong{display:block;margin-bottom:3px}
     .feedback p{margin:0;font-size:.86rem;line-height:1.5;color:currentColor}
+    .feedback-next{margin-top:10px}
     .hint{display:none;margin-top:14px;border-top:1px dashed var(--line-strong);padding-top:14px;color:var(--muted);font-size:.86rem;line-height:1.55}
     .hint.show{display:block}
     .controls{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:16px clamp(18px,3vw,30px);background:var(--panel-2);border-top:1px solid var(--line)}
     .controls-left,.controls-right{display:flex;gap:8px}
     .controls-left .btn{width:112px}
-    .btn{border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);padding:9px 13px;border-radius:7px;font-weight:700;font-size:.8rem;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
+    .btn{border:1px solid var(--line-strong);background:var(--panel);color:var(--ink);padding:9px 13px;min-height:44px;border-radius:7px;font-weight:700;font-size:.8rem;text-decoration:none;display:inline-flex;align-items:center;justify-content:center}
     .btn:hover{border-color:var(--green);color:var(--green-strong)}
     .btn.primary{background:var(--navy);border-color:var(--navy);color:#fff}
     .btn:disabled{opacity:.4;cursor:not-allowed}
@@ -181,24 +190,26 @@
       .instructions{grid-template-columns:1fr;gap:8px}
       .workspace{grid-template-columns:1fr}.lesson-nav{position:static;overflow:hidden}
       .lesson-list{grid-template-columns:repeat(5,1fr);gap:4px}
-      .lesson-btn{display:grid;grid-template-columns:1fr;place-items:center;padding:7px 4px}
-      .lesson-btn .label,.lesson-btn .state{display:none}
+      .lesson-btn{display:grid;grid-template-columns:1fr;place-items:center;padding:7px 4px;position:relative}
+      .lesson-btn .label{display:none}
+      .lesson-btn .state{position:absolute;top:1px;right:5px;font-size:.72rem}
       .nav-title{display:none}
     }
     @media (max-width:640px){
       .workspace,.main-card{min-width:0}
       .main-card{overflow:visible}
-      #quiz-view{display:flex;flex-direction:column;min-width:0;max-height:720px;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain}
+      #quiz-view{display:flex;flex-direction:column;min-width:0}
       .task{order:1}
       .formula-zone{display:contents}
       .formula-dock{order:2;position:sticky;top:0;z-index:5;min-width:0;width:100%;background:var(--panel);padding:18px clamp(12px,3vw,30px);border-bottom:1px solid var(--line)}
-      .data-wrap{order:3;min-width:0;width:100%;overflow:auto;-webkit-overflow-scrolling:touch}
-      #feedback{order:4;margin:16px 12px 0}
+      .data-wrap{order:4;min-width:0;width:100%}
+      #feedback{order:3;margin:16px 12px 0}
       #hint{order:5;margin:14px 12px 0;padding:14px 0 0}
       .controls{order:6}
-      .sheet{min-width:var(--sheet-min-width,564px);font-size:.8rem}
-      .sheet-row{grid-template-columns:44px repeat(var(--data-cols, 5),minmax(104px,1fr));min-height:44px}
-      .cell{padding:12px 10px;display:flex;align-items:center}
+      .sheet{min-width:0;font-size:.72rem}
+      .sheet-row{grid-template-columns:36px repeat(var(--data-cols, 5),minmax(0,1fr));min-height:44px}
+      .cell{padding:10px 5px;display:flex;align-items:center}
+      .header-cell{white-space:normal;line-height:1.25}
       .letters .cell,.rownum{justify-content:center}
       .right{justify-content:flex-end}
     }
@@ -208,7 +219,7 @@
       .tier-tabs{grid-template-columns:1fr}.tier-btn{padding:11px 12px}
       .formula-bar{grid-template-columns:36px minmax(0,1fr)}
       .run{grid-column:1/-1;padding:12px;border-top:1px solid var(--line)}
-      #formula{font-size:14px;padding:12px 8px}.support{display:none}.controls{padding:13px 12px;align-items:stretch;flex-direction:column}
+      #formula{font-size:16px;padding:12px 8px}.support{display:none}.controls{padding:13px 12px;align-items:stretch;flex-direction:column}
       .controls-left,.controls-right{display:grid;grid-template-columns:1fr 1fr}.controls-left .btn{width:auto}.btn{padding:10px}.controls .btn.primary{grid-column:1/-1}
       .instructions{padding:17px}.completion{padding:24px 16px}.completion-actions,.tier-dialog-actions{grid-template-columns:1fr}
     }
@@ -263,6 +274,12 @@
       </div>
     </dialog>
 
+    <div class="play-bar" id="play-bar" hidden>
+      <span class="play-bar-tier" id="play-bar-tier">Basic assessment</span>
+      <span class="play-bar-score" aria-live="polite">Score <strong id="play-score">0 / 5</strong></span>
+      <span class="progress play-progress" aria-hidden="true"><span id="play-progress-bar"></span></span>
+    </div>
+
     <section class="workspace" id="workspace">
       <nav class="lesson-nav" aria-label="Quiz questions">
         <div class="nav-title">Challenges</div>
@@ -287,7 +304,7 @@
               <div class="formula-label"><label for="formula">Your formula</label><span class="support">Press Enter to run</span></div>
               <div class="formula-bar">
                 <div class="fx" aria-hidden="true">fx</div>
-                <input id="formula" type="text" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="selection-status feedback" />
+                <input id="formula" type="text" inputmode="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-describedby="selection-status feedback" />
                 <button class="run" id="run" type="button">Run formula</button>
               </div>
               <div class="quick-functions" aria-label="Cell selection help">
@@ -368,7 +385,7 @@
         {title:'Find the average quantity',label:'AVERAGE',copy:'Return the average of all values in the <code>Quantity</code> column.',expected:13.75,answers:['=AVERAGE(D2:D9)'],hint:'Use <code>AVERAGE</code> with D2:D9.',rows:salesRows,sheetName:'Sales_Data'},
         {title:'Find the smallest total',label:'MIN',copy:'Return the smallest one-row value in the <code>Total</code> column.',expected:720,answers:['=MIN(E2:E9)'],hint:'Use <code>MIN</code> on E2:E9.',rows:salesRows,sheetName:'Sales_Data'},
         {title:'Find the biggest total',label:'MAX',copy:'Return the largest one-row value in the <code>Total</code> column.',expected:2100,answers:['=MAX(E2:E9)'],hint:'Use <code>MAX</code> on E2:E9.',rows:salesRows,sheetName:'Sales_Data'},
-        {title:'Calculate unit cost',label:'Unit cost',copy:'In the highlighted cell in the new <code>Unit Cost</code> column, calculate that row\'s unit cost.',expected:80,answers:['=C2/B2'],hint:'Start with <code>=</code>, select C2, type <code>/</code>, then select B2. Your formula should read <code>=C2/B2</code>.',rows:unitRows,sheetName:'Unit_Cost_Practice',targetCell:'D2',selectionStyle:'single',placeholder:'=C2/B2'}
+        {title:'Calculate unit cost',label:'Unit cost',copy:'In the highlighted cell in the new <code>Unit Cost</code> column, calculate that row\'s unit cost.',expected:80,answers:['=C2/B2'],hint:'Start with <code>=</code>, select C2, type <code>/</code>, then select B2. Your formula should read <code>=C2/B2</code>.',rows:unitRows,sheetName:'Unit_Cost_Practice',targetCell:'D2',selectionStyle:'single'}
       ],
       solved:[false,false,false,false,false],attempts:[0,0,0,0,0],drafts:['','','','','']
     },
@@ -385,11 +402,11 @@
     advanced:{
       name:'Advanced',
       questions:[
-        {title:'Spill a unique product list',label:'UNIQUE',copy:'Return one of each item in the <code>Product</code> column. Your formula should spill the distinct product names automatically.',expected:['Keyboard','Monitor','Mouse'],answers:['=UNIQUE(C2:C9)'],hint:'Use <code>UNIQUE</code> with the full Product range, C2:C9. Excel will spill the results into neighboring cells.',rows:salesRows,sheetName:'Sales_Data',placeholder:'=UNIQUE(C2:C9)'},
-        {title:'Count distinct sales reps',label:'COUNTA(UNIQUE)',copy:'How many different names appear in the <code>Rep</code> column?',expected:5,answers:['=COUNTA(UNIQUE(A2:A9))'],hint:'First create the distinct list with <code>UNIQUE(A2:A9)</code>, then wrap that formula in <code>COUNTA</code>.',rows:salesRows,sheetName:'Sales_Data',placeholder:'=COUNTA(UNIQUE(A2:A9))'},
-        {title:'Filter to East products',label:'FILTER',copy:'Return the values in the <code>Product</code> column only for rows where <code>Region</code> equals <code>East</code>.',expected:['Keyboard','Mouse','Monitor','Keyboard'],answers:['=FILTER(C2:C9,B2:B9="EAST")'],hint:'Use <code>FILTER(array, include)</code>. The array is C2:C9, and the include test is <code>B2:B9="East"</code>.',rows:salesRows,sheetName:'Sales_Data',placeholder:'=FILTER(C2:C9,B2:B9="East")'},
-        {title:'Classify a score with nested IF',label:'Nested IF',copy:'In the highlighted cell, return <code>Excellent</code> for scores 90 or higher, <code>Good</code> for scores 75 or higher, and <code>Needs work</code> for everything else.',expected:'Excellent',answers:['=IF(B2>=90,"EXCELLENT",IF(B2>=75,"GOOD","NEEDS WORK"))'],hint:'Test the highest threshold first: <code>IF(B2&gt;=90,"Excellent",IF(B2&gt;=75,"Good","Needs work"))</code>.',rows:ratingRows,sheetName:'Score_Ratings',targetCell:'C2',selectionStyle:'single',placeholder:'=IF(B2>=90,"Excellent",IF(B2>=75,"Good","Needs work"))'},
-        {title:'Look up a unit price',label:'XLOOKUP',copy:'In the highlighted result cell, find the value from <code>Find SKU</code> in the <code>SKU</code> column and return its matching <code>Unit Price</code>.',expected:300,answers:['=XLOOKUP(A2,D2:D5,F2:F5)'],hint:'Use <code>XLOOKUP(lookup_value, lookup_array, return_array)</code>: A2, then D2:D5, then F2:F5.',rows:lookupRows,sheetName:'Price_Lookup',targetCell:'B2',placeholder:'=XLOOKUP(A2,D2:D5,F2:F5)'}
+        {title:'Spill a unique product list',label:'UNIQUE',copy:'Return one of each item in the <code>Product</code> column. Your formula should spill the distinct product names automatically.',expected:['Keyboard','Monitor','Mouse'],answers:['=UNIQUE(C2:C9)'],hint:'Use <code>UNIQUE</code> with the full Product range, C2:C9. Excel will spill the results into neighboring cells.',rows:salesRows,sheetName:'Sales_Data'},
+        {title:'Count distinct sales reps',label:'COUNTA(UNIQUE)',copy:'How many different names appear in the <code>Rep</code> column?',expected:5,answers:['=COUNTA(UNIQUE(A2:A9))'],hint:'First create the distinct list with <code>UNIQUE(A2:A9)</code>, then wrap that formula in <code>COUNTA</code>.',rows:salesRows,sheetName:'Sales_Data'},
+        {title:'Filter to East products',label:'FILTER',copy:'Return the values in the <code>Product</code> column only for rows where <code>Region</code> equals <code>East</code>.',expected:['Keyboard','Mouse','Monitor','Keyboard'],answers:['=FILTER(C2:C9,B2:B9="EAST")'],hint:'Use <code>FILTER(array, include)</code>. The array is C2:C9, and the include test is <code>B2:B9="East"</code>.',rows:salesRows,sheetName:'Sales_Data'},
+        {title:'Classify a score with nested IF',label:'Nested IF',copy:'In the highlighted cell, return <code>Excellent</code> for scores 90 or higher, <code>Good</code> for scores 75 or higher, and <code>Needs work</code> for everything else.',expected:'Excellent',answers:['=IF(B2>=90,"EXCELLENT",IF(B2>=75,"GOOD","NEEDS WORK"))'],hint:'Test the highest threshold first: <code>IF(B2&gt;=90,"Excellent",IF(B2&gt;=75,"Good","Needs work"))</code>.',rows:ratingRows,sheetName:'Score_Ratings',targetCell:'C2',selectionStyle:'single'},
+        {title:'Look up a unit price',label:'XLOOKUP',copy:'In the highlighted result cell, find the value from <code>Find SKU</code> in the <code>SKU</code> column and return its matching <code>Unit Price</code>.',expected:300,answers:['=XLOOKUP(A2,D2:D5,F2:F5)'],hint:'Use <code>XLOOKUP(lookup_value, lookup_array, return_array)</code>: A2, then D2:D5, then F2:F5.',rows:lookupRows,sheetName:'Price_Lookup',targetCell:'B2'}
       ],
       solved:[false,false,false,false,false],attempts:[0,0,0,0,0],drafts:['','','','','']
     }
@@ -407,7 +424,7 @@
   var workspace=document.getElementById('workspace');
   var sheet=document.getElementById('sheet');
   var selectionStatus=document.getElementById('selection-status');
-  var selectionMode=true, selectionAnchor=null, selectionEnd=null, pointerDown=false, dragged=false, completingTap=false, savedCaret=0;
+  var selectionMode=true, selectionAnchor=null, selectionEnd=null, pointerDown=false, dragged=false, completingTap=false, savedCaret=0, lastPointerType='mouse', anchorBeforeDown=false;
   var quizApp=document.getElementById('quiz-app');
   var dataWrap=document.getElementById('data-wrap');
   var resizeFrame=0,resizePaused=false;
@@ -439,6 +456,17 @@
     if(resizePaused)return;
     if(resizeFrame)cancelAnimationFrame(resizeFrame);
     resizeFrame=requestAnimationFrame(function(){resizeFrame=requestAnimationFrame(function(){resizeFrame=0;postQuizHeight();});});
+  }
+  function requestParentScroll(el){
+    if(!el)return;
+    var rect=el.getBoundingClientRect();
+    var top=rect.top+(window.scrollY||0);
+    if(window.parent&&window.parent!==window){
+      window.parent.postMessage({type:'quiz-scroll',top:Math.round(top),height:Math.round(rect.height)},'*');
+    }else if(el.scrollIntoView){
+      var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+    }
   }
   function pauseQuizResize(){
     if(!window.matchMedia('(max-width: 640px)').matches)return;
@@ -479,34 +507,6 @@
     }
     args.push(text.slice(start).trim());return args;
   }
-  function firstReferencedColumn(text){
-    var match=/\$?([A-Z])\$?[1-9][0-9]*/i.exec(text||'');
-    return match?columnIndex(match[1]):-1;
-  }
-  function relevantColumn(q){
-    var answer=q.answers&&q.answers[0]?q.answers[0]:'';
-    var fnMatch=/^=\s*([A-Z]+)\s*\((.*)\)\s*$/i.exec(answer);
-    if(fnMatch){
-      var fn=fnMatch[1].toUpperCase(),args=splitArgs(fnMatch[2]),source=args[0]||answer;
-      if((fn==='SUMIF'||fn==='AVERAGEIF'||fn==='XLOOKUP')&&args[2])source=args[2];
-      return firstReferencedColumn(source);
-    }
-    if(q.targetCell)return firstReferencedColumn(q.targetCell);
-    return firstReferencedColumn(answer);
-  }
-  function scrollToRelevantColumn(){
-    if(!window.matchMedia('(max-width: 640px)').matches)return;
-    var col=relevantColumn(question());
-    if(col<0)return;
-    var cell=sheet.querySelector('[data-ref="'+columnLetter(col)+'1"]');
-    if(!cell)return;
-    var wrapRect=dataWrap.getBoundingClientRect(),cellRect=cell.getBoundingClientRect();
-    var left=dataWrap.scrollLeft+(cellRect.left-wrapRect.left)-Math.max(12,(dataWrap.clientWidth-cellRect.width)/2);
-    dataWrap.scrollLeft=Math.max(0,left);
-  }
-  function scheduleRelevantColumnScroll(){
-    requestAnimationFrame(function(){requestAnimationFrame(scrollToRelevantColumn);});
-  }
   function scalar(token){
     token=token.trim();
     if(/^(\"|').*\1$/.test(token)) return token.slice(1,-1);
@@ -543,7 +543,7 @@
   }
   function resetSelection(message){
     selectionMode=true;sheet.classList.add('selecting');
-    sheet.querySelectorAll('[data-ref]').forEach(function(cell){cell.tabIndex=0;});selectionStatus.classList.add('active');
+    selectionStatus.classList.add('active');
     var single=question().selectionStyle==='single';
     selectionStatus.textContent=message||(single?'Type your formula, then choose a cell to insert its reference.':'Type your formula, then choose the first and last cells of a range. You can also drag across the range.');
     selectionAnchor=null;selectionEnd=null;clearRangeHighlight();savedCaret=formula.selectionStart==null?formula.value.length:formula.selectionStart;
@@ -552,12 +552,13 @@
     if(!selectionAnchor)return;
     var ref=normalizedRange(selectionAnchor,selectionEnd||selectionAnchor),start=Math.max(0,Math.min(savedCaret,formula.value.length)),end=start,before=formula.value.slice(0,start),after=formula.value.slice(start);
     var left=/\$?[A-Z]\$?[1-9][0-9]*(?::\$?[A-Z]\$?[1-9][0-9]*)?$/i.exec(before),right=/^\$?[A-Z]\$?[1-9][0-9]*(?::\$?[A-Z]\$?[1-9][0-9]*)?/i.exec(after);
+    if(start>=formula.value.length&&/\)\s*$/.test(formula.value)){selectionAnchor=null;selectionEnd=null;clearRangeHighlight();selectionStatus.textContent='That formula looks complete, so nothing was inserted. Place the cursor where the range should go, then choose cells.';return;}
     if(left&&right){start-=left[0].length;end+=right[0].length;}else if(left)start-=left[0].length;else if(right)end+=right[0].length;
     formula.value=formula.value.slice(0,start)+ref+formula.value.slice(end);savedCaret=start+ref.length;paintRange(selectionAnchor,selectionEnd||selectionAnchor);selectionAnchor=null;selectionEnd=null;
-    selectionStatus.textContent='Inserted '+ref+'. Selection stays on—move the cursor or choose another cell.';formula.focus();formula.setSelectionRange(savedCaret,savedCaret);state().drafts[current]=formula.value;
+    selectionStatus.textContent='Inserted '+ref+'. Selection stays on—move the cursor or choose another cell.';if(lastPointerType!=='touch'&&lastPointerType!=='pen'){formula.focus();formula.setSelectionRange(savedCaret,savedCaret);}state().drafts[current]=formula.value;
   }
   function handleCellStart(cell,e){
-    if(!selectionMode)return;if(e)e.preventDefault();var ref=cell.getAttribute('data-ref'),single=question().selectionStyle==='single',hadAnchor=!!selectionAnchor;
+    if(!selectionMode)return;if(e)e.preventDefault();lastPointerType=e&&e.pointerType?e.pointerType:'keyboard';var ref=cell.getAttribute('data-ref'),single=question().selectionStyle==='single',hadAnchor=!!selectionAnchor;anchorBeforeDown=hadAnchor&&!single;
     pointerDown=true;dragged=false;completingTap=hadAnchor;
     if(single){selectionAnchor=ref;selectionEnd=ref;completingTap=true;}
     else{if(!hadAnchor)selectionAnchor=ref;selectionEnd=ref;}
@@ -622,46 +623,49 @@
   function resultMatches(actual,expected){if(Array.isArray(actual)||Array.isArray(expected)){if(!Array.isArray(actual)||!Array.isArray(expected)||actual.length!==expected.length)return false;return actual.every(function(value,i){return String(value).toLowerCase()===String(expected[i]).toLowerCase();});}if(typeof actual==='string'||typeof expected==='string')return String(actual).toLowerCase()===String(expected).toLowerCase();return Math.abs(actual-expected)<0.000001;}
   function normalizeFormula(text){return text.toUpperCase().replace(/\$/g,'').replace(/'/g,'"').replace(/\s+/g,'');}
   function formulaMatches(q,text){var candidate=normalizeFormula(text);return q.answers.some(function(answer){return normalizeFormula(answer)===candidate;});}
-  function showFeedback(type,title,message){feedback.className='feedback show '+type;feedback.innerHTML='<div class="feedback-icon">'+(type==='good'?'✓':type==='bad'?'×':'!')+'</div><div><strong>'+title+'</strong><p>'+message+'</p></div>';scheduleQuizResize();}
+  function showFeedback(type,title,message){var nextLabel=current===questions().length-1?'Finish '+state().name:'Next challenge';feedback.className='feedback show '+type;feedback.innerHTML='<div class="feedback-icon">'+(type==='good'?'✓':type==='bad'?'×':'!')+'</div><div><strong>'+title+'</strong><p>'+message+'</p><button class="btn primary feedback-next" type="button">'+nextLabel+'</button></div>';scheduleQuizResize();}
   function renderSheet(){
-    var q=question(),data=q.rows,cols=data[0].length;sheet.innerHTML='';sheet.style.setProperty('--data-cols',cols);sheet.style.setProperty('--sheet-min-width',(44+cols*104)+'px');document.getElementById('sheet-name').textContent=q.sheetName;document.getElementById('sheet-range').textContent='Cells A1:'+columnLetter(cols-1)+data.length;
+    var q=question(),data=q.rows,cols=data[0].length;sheet.innerHTML='';sheet.style.setProperty('--data-cols',cols);document.getElementById('sheet-name').textContent=q.sheetName;document.getElementById('sheet-range').textContent='Cells A1:'+columnLetter(cols-1)+data.length;
     var letters=document.createElement('div');letters.className='sheet-row letters';letters.setAttribute('role','row');letters.innerHTML='<div class="cell"></div>';for(var c=0;c<cols;c++)letters.innerHTML+='<div class="cell">'+columnLetter(c)+'</div>';sheet.appendChild(letters);
     data.forEach(function(row,r){var line=document.createElement('div');line.className='sheet-row';line.setAttribute('role','row');line.innerHTML='<div class="cell rownum">'+(r+1)+'</div>';
-      row.forEach(function(value,c){var ref=columnLetter(c)+(r+1),cell=document.createElement('div');cell.className='cell'+(r===0?' header-cell':'')+(typeof value==='number'?' right':'');cell.setAttribute('data-ref',ref);cell.setAttribute('role','cell');cell.tabIndex=selectionMode?0:-1;
+      row.forEach(function(value,c){var ref=columnLetter(c)+(r+1),cell=document.createElement('div');cell.className='cell'+(r===0?' header-cell':'')+(typeof value==='number'?' right':'');cell.setAttribute('data-ref',ref);cell.setAttribute('role','cell');cell.tabIndex=(r===0&&c===0)?0:-1;
         if(q.targetCell===ref){cell.classList.add('target-cell');if(state().solved[current])value=formatResult(q.expected);}cell.textContent=value;line.appendChild(cell);});sheet.appendChild(line);});
   }
   function check(){
     selectionAnchor=null;selectionEnd=null;clearRangeHighlight();state().attempts[current]++;state().drafts[current]=formula.value;var result;
-    try{result=evaluate(formula.value);}catch(err){showFeedback('neutral','Formula needs a fix',err.message);return;}
-    if(resultMatches(result,question().expected)&&formulaMatches(question(),formula.value)){state().solved[current]=true;showFeedback('good','Correct — '+formatResult(result),'That formula uses the requested function and range. Challenge '+(current+1)+' is complete.');renderSheet();renderNav();updateScore();document.getElementById('next').focus();}
+    try{result=evaluate(formula.value);}catch(err){showFeedback('neutral','Formula needs a fix',err.message);requestParentScroll(feedback);return;}
+    if(resultMatches(result,question().expected)&&formulaMatches(question(),formula.value)){state().solved[current]=true;showFeedback('good','Correct — '+formatResult(result),'That formula uses the requested function and range. Challenge '+(current+1)+' is complete.');renderSheet();renderNav();updateScore();var fbNext=feedback.querySelector('.feedback-next');if(fbNext)fbNext.focus({preventScroll:true});}
     else if(resultMatches(result,question().expected))showFeedback('neutral','Right result, different method','That result is correct, but this challenge checks the requested function and range. Use the prompt or hint, then run it again.');
     else showFeedback('bad','Not quite — your result is '+formatResult(result),'The formula ran, but it does not answer this challenge yet. Check the range and criteria, then try again.');
+    requestParentScroll(feedback);
   }
   function renderNav(){
-    var list=document.getElementById('lesson-list');list.innerHTML='';questions().forEach(function(q,i){var li=document.createElement('li'),b=document.createElement('button');b.className='lesson-btn'+(i===current?' active':'');b.type='button';b.setAttribute('aria-current',i===current?'step':'false');b.innerHTML='<span class="num">'+(i+1)+'</span><span class="label">'+q.label+'</span><span class="state">'+(state().solved[i]?'✓':'')+'</span>';b.addEventListener('click',function(){go(i);});li.appendChild(b);list.appendChild(li);});
+    var list=document.getElementById('lesson-list');list.innerHTML='';questions().forEach(function(q,i){var li=document.createElement('li'),b=document.createElement('button');b.className='lesson-btn'+(i===current?' active':'');b.type='button';b.setAttribute('aria-current',i===current?'step':'false');b.setAttribute('aria-label','Challenge '+(i+1)+(state().solved[i]?', solved: '+q.label:''));b.innerHTML='<span class="num">'+(i+1)+'</span><span class="label">'+(state().solved[i]?q.label:'Challenge '+(i+1))+'</span><span class="state">'+(state().solved[i]?'✓':'')+'</span>';b.addEventListener('click',function(){go(i);});li.appendChild(b);list.appendChild(li);});
   }
   function updateScore(){
-    var score=state().solved.filter(Boolean).length,total=questions().length;document.getElementById('score').textContent=score;document.getElementById('score-total').textContent=total;document.getElementById('progress-bar').style.width=(score/total*100)+'%';document.getElementById('score-note').textContent=score===0?'Start with the first formula.':score===total?'Every challenge complete.':(total-score)+' challenge'+(total-score===1?'':'s')+' left.';
+    var score=state().solved.filter(Boolean).length,total=questions().length;document.getElementById('score').textContent=score;document.getElementById('score-total').textContent=total;document.getElementById('progress-bar').style.width=(score/total*100)+'%';document.getElementById('play-score').textContent=score+' / '+total;document.getElementById('play-progress-bar').style.width=(score/total*100)+'%';document.getElementById('score-note').textContent=score===0?'Start with the first formula.':score===total?'Every challenge complete.':(total-score)+' challenge'+(total-score===1?'':'s')+' left.';
   }
   function renderTier(){
     document.querySelectorAll('.tier-btn').forEach(function(btn){var active=!levelSelectMode&&btn.getAttribute('data-tier')===currentTier;btn.classList.toggle('active',active);btn.setAttribute('aria-selected',active?'true':'false');});
     document.getElementById('eyebrow').textContent=levelSelectMode?'Formula Lab · Choose a level':'Formula Lab · '+state().name+' assessment';var descriptions={basic:'Five essential Excel challenges. Type each formula yourself, select cells right on the sample worksheet, and get instant feedback—no workbook required.',intermediate:'Four criteria-based challenges for users ready to move beyond the essentials.',advanced:'Five advanced formula challenges built around dynamic arrays, nested logic, and modern lookups.'};document.getElementById('lede').textContent=levelSelectMode?'Choose Basic, Intermediate, or Advanced to start a fresh assessment.':descriptions[currentTier];
+    document.getElementById('play-bar-tier').textContent=state().name+' assessment';
     updateScore();
   }
   function go(index){
-    current=Math.max(0,Math.min(questions().length-1,index));state().drafts[current]='';quizView.style.display='';completion.className='completion';selectionAnchor=null;selectionEnd=null;clearRangeHighlight();var q=question();
-    document.getElementById('task-count').textContent=state().name+' · Challenge '+(current+1)+' of '+questions().length;document.getElementById('task-title').textContent=q.title;document.getElementById('task-copy').innerHTML=q.copy;formula.value='';formula.removeAttribute('placeholder');savedCaret=0;
-    feedback.className='feedback';feedback.innerHTML='';hint.className='hint';hint.innerHTML=q.hint;document.getElementById('hint-btn').textContent='Show hint';document.getElementById('prev').disabled=current===0;document.getElementById('next').textContent=current===questions().length-1?'Finish '+state().name:'Next challenge';renderSheet();resetSelection();renderNav();quizView.scrollTop=0;scheduleRelevantColumnScroll();
-    window.scrollTo({top:document.querySelector('.workspace').offsetTop-12,behavior:'smooth'});
+    current=Math.max(0,Math.min(questions().length-1,index));quizView.style.display='';completion.className='completion';selectionAnchor=null;selectionEnd=null;clearRangeHighlight();var q=question();
+    document.getElementById('task-count').textContent=state().name+' · Challenge '+(current+1)+' of '+questions().length;document.getElementById('task-title').textContent=q.title;document.getElementById('task-copy').innerHTML=q.copy;formula.value=state().drafts[current]||'';savedCaret=formula.value.length;
+    feedback.className='feedback';feedback.innerHTML='';hint.className='hint';hint.innerHTML=q.hint;document.getElementById('hint-btn').textContent='Show hint';document.getElementById('prev').disabled=current===0;document.getElementById('next').textContent=current===questions().length-1?'Finish '+state().name:'Next challenge';renderSheet();resetSelection();renderNav();
+    requestParentScroll(workspace);
     scheduleQuizResize();
   }
   function resetTierProgress(tier){
     tier.solved=tier.solved.map(function(){return false;});tier.attempts=tier.attempts.map(function(){return 0;});tier.drafts=tier.drafts.map(function(){return '';});
   }
   function exitToLevels(){
-    resetTierProgress(state());current=0;levelSelectMode=true;quizView.style.display='';completion.className='completion';workspace.hidden=true;renderTier();
-    var levelButton=document.querySelector('.tier-btn[data-tier="'+currentTier+'"]');if(levelButton)levelButton.focus();
-    window.scrollTo({top:document.querySelector('.tier-tabs').offsetTop-12,behavior:'smooth'});
+    if(hasProgress()&&!window.confirm('Exit to levels? Your progress on this level will be cleared.'))return;
+    resetTierProgress(state());current=0;levelSelectMode=true;quizView.style.display='';completion.className='completion';workspace.hidden=true;quizApp.classList.remove('playing');document.getElementById('play-bar').hidden=true;renderTier();
+    var levelButton=document.querySelector('.tier-btn[data-tier="'+currentTier+'"]');if(levelButton)levelButton.focus({preventScroll:true});
+    requestParentScroll(document.querySelector('.tier-tabs'));
     scheduleQuizResize();
   }
   function openTierDialog(name,trigger){
@@ -670,35 +674,39 @@
       intermediate:{title:'Intermediate Quiz',kicker:'Intermediate · 4 challenges',copy:'4 challenges with conditional formulas: counting and summing only the rows that meet your criteria. For when the basics are easy and you want real-world power.'},
       advanced:{title:'Advanced Quiz',kicker:'Advanced · 5 challenges',copy:'5 challenges with modern Excel: pulling unique values, filtering data dynamically, multi-condition logic, and lookups. The pro level.'}
     };
-    pendingTier=name;tierDialogTrigger=trigger;var detail=details[name];tierDialogTitle.textContent=detail.title;tierDialogKicker.textContent=detail.kicker;tierDialogCopy.textContent=detail.copy;tierDialog.showModal();document.getElementById('tier-dialog-start').focus();scheduleQuizResize();
+    pendingTier=name;tierDialogTrigger=trigger;var detail=details[name];tierDialogTitle.textContent=detail.title;tierDialogKicker.textContent=detail.kicker;tierDialogCopy.textContent=detail.copy;tierDialog.showModal();document.getElementById('tier-dialog-start').focus({preventScroll:true});requestParentScroll(tierDialog);scheduleQuizResize();
   }
-  function closeTierDialog(){tierDialog.close();pendingTier=null;if(tierDialogTrigger)tierDialogTrigger.focus();tierDialogTrigger=null;scheduleQuizResize();}
+  function closeTierDialog(){tierDialog.close();pendingTier=null;if(tierDialogTrigger)tierDialogTrigger.focus({preventScroll:true});tierDialogTrigger=null;scheduleQuizResize();}
   function startPendingTier(){
     if(!pendingTier)return;var name=pendingTier;tierDialog.close();pendingTier=null;tierDialogTrigger=null;
     if(!levelSelectMode&&name!==currentTier)state().drafts[current]=formula.value;
-    currentTier=name;current=0;levelSelectMode=false;workspace.hidden=false;renderTier();go(0);
+    currentTier=name;current=0;levelSelectMode=false;workspace.hidden=false;quizApp.classList.add('playing');document.getElementById('play-bar').hidden=false;renderTier();go(0);
   }
   function next(){
     if(current<questions().length-1){go(current+1);return;}
     quizView.style.display='none';completion.className='completion show';var done=state().solved.filter(Boolean).length,total=questions().length;var completionCopy={basic:'You handled the four core summary functions and calculated unit cost with a direct cell formula.',intermediate:'You used criteria, averages, and multiple conditions—the core moves behind a lot of real reporting work.',advanced:'You built dynamic arrays, nested logic, and a modern lookup—the formula toolkit behind serious Excel models.'};document.getElementById('completion-title').textContent=state().name+' assessment complete — '+done+' of '+total+'.';document.getElementById('completion-copy').textContent=done===total?completionCopy[currentTier]:'You solved '+done+' of '+total+' challenges. The ones you missed are the best place to level up — retake the quiz anytime, or book a session and we will work through them together.';scheduleQuizResize();logQuizResult();
   }
+  function hasProgress(){return state().solved.some(Boolean)||state().attempts.some(function(n){return n>0;});}
+  function advance(){next();if(completion.classList.contains('show'))requestParentScroll(workspace);}
   document.getElementById('run').addEventListener('click',check);
+  feedback.addEventListener('click',function(e){if(e.target.closest('.feedback-next'))advance();});
   formula.addEventListener('focus',pauseQuizResize);
   formula.addEventListener('blur',resumeQuizResize);
   formula.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();check();}});
   document.getElementById('hint-btn').addEventListener('click',function(){var visible=hint.classList.toggle('show');this.textContent=visible?'Hide hint':'Show hint';scheduleQuizResize();});
-  document.getElementById('prev').addEventListener('click',function(){go(current-1);});document.getElementById('next').addEventListener('click',next);
+  document.getElementById('prev').addEventListener('click',function(){go(current-1);});document.getElementById('next').addEventListener('click',advance);
   document.getElementById('exit-levels').addEventListener('click',exitToLevels);
-  document.getElementById('restart').addEventListener('click',function(){resetTierProgress(state());current=0;renderTier();go(0);});
+  document.getElementById('restart').addEventListener('click',function(){if(hasProgress()&&!window.confirm('Retake this level? Your current progress will be cleared.'))return;resetTierProgress(state());current=0;renderTier();go(0);});
   document.querySelectorAll('.tier-btn').forEach(function(btn){btn.addEventListener('click',function(){openTierDialog(this.getAttribute('data-tier'),this);});});
   document.getElementById('tier-dialog-start').addEventListener('click',startPendingTier);
   document.getElementById('tier-dialog-return').addEventListener('click',closeTierDialog);
-  tierDialog.addEventListener('cancel',function(e){e.preventDefault();});
-  ['click','keyup','input','select'].forEach(function(eventName){formula.addEventListener(eventName,function(){if(formula.selectionStart!=null)savedCaret=formula.selectionStart;});});
+  tierDialog.addEventListener('cancel',function(){pendingTier=null;if(tierDialogTrigger)tierDialogTrigger.focus({preventScroll:true});tierDialogTrigger=null;scheduleQuizResize();});
+  ['click','keyup','input','select'].forEach(function(eventName){formula.addEventListener(eventName,function(){if(formula.selectionStart!=null)savedCaret=formula.selectionStart;if(eventName==='input')state().drafts[current]=formula.value;});});
   sheet.addEventListener('pointerdown',function(e){var cell=e.target.closest('[data-ref]');if(cell)handleCellStart(cell,e);});
   sheet.addEventListener('pointerover',function(e){if(!selectionMode||!pointerDown)return;var cell=e.target.closest('[data-ref]');if(!cell)return;var ref=cell.getAttribute('data-ref');if(ref!==selectionEnd){dragged=true;selectionEnd=ref;paintRange(selectionAnchor,selectionEnd);selectionStatus.textContent='Release to use '+normalizedRange(selectionAnchor,selectionEnd)+'.';}});
   document.addEventListener('pointerup',function(){if(!selectionMode||!pointerDown)return;pointerDown=false;if(dragged||completingTap||question().selectionStyle==='single')insertSelectedRange();});
-  sheet.addEventListener('keydown',function(e){var cell=e.target.closest('[data-ref]');if(!cell||!selectionMode)return;if(e.key==='Enter'||e.key===' '){e.preventDefault();handleCellStart(cell);pointerDown=false;if(completingTap||question().selectionStyle==='single')insertSelectedRange();}else if(e.key==='Escape'){selectionAnchor=null;selectionEnd=null;clearRangeHighlight();selectionStatus.textContent='Selection cleared. Type your formula, then choose worksheet cells to insert their references.';formula.focus();}});
+  document.addEventListener('pointercancel',function(){if(!pointerDown)return;pointerDown=false;dragged=false;completingTap=false;if(anchorBeforeDown&&selectionAnchor){selectionEnd=selectionAnchor;paintRange(selectionAnchor,selectionAnchor);selectionStatus.textContent='Now choose the last cell, or drag to it.';}else{selectionAnchor=null;selectionEnd=null;clearRangeHighlight();selectionStatus.textContent=question().selectionStyle==='single'?'Type your formula, then choose a cell to insert its reference.':'Type your formula, then choose the first and last cells of a range. You can also drag across the range.';}});
+  sheet.addEventListener('keydown',function(e){var cell=e.target.closest('[data-ref]');if(!cell||!selectionMode)return;if(e.key.indexOf('Arrow')===0){e.preventDefault();var p=refParts(cell.getAttribute('data-ref')),nc=p.c,nr=p.r;if(e.key==='ArrowLeft')nc--;else if(e.key==='ArrowRight')nc++;else if(e.key==='ArrowUp')nr--;else if(e.key==='ArrowDown')nr++;nc=Math.max(0,Math.min(rows()[0].length-1,nc));nr=Math.max(1,Math.min(rows().length,nr));var target=sheet.querySelector('[data-ref="'+columnLetter(nc)+nr+'"]');if(target){sheet.querySelectorAll('[data-ref]').forEach(function(c){c.tabIndex=-1;});target.tabIndex=0;target.focus();}return;}if(e.key==='Enter'||e.key===' '){e.preventDefault();handleCellStart(cell);pointerDown=false;if(completingTap||question().selectionStyle==='single')insertSelectedRange();}else if(e.key==='Escape'){selectionAnchor=null;selectionEnd=null;clearRangeHighlight();selectionStatus.textContent='Selection cleared. Type your formula, then choose worksheet cells to insert their references.';formula.focus();}});
   workspace.hidden=true;
   renderTier();
   if('ResizeObserver' in window){

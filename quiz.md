@@ -26,9 +26,24 @@ permalink: /quiz/
 <script>
 window.addEventListener('message', function(e) {
   if (e.origin !== window.location.origin) return;
-  if (e.data && e.data.type === 'quiz-resize' && e.data.height) {
-    var f = document.getElementById('excel-quiz-frame');
-    if (f) f.style.height = e.data.height + 'px';
+  var f = document.getElementById('excel-quiz-frame');
+  if (!f || !e.data) return;
+  if (e.data.type === 'quiz-resize' && e.data.height) {
+    f.style.height = e.data.height + 'px';
+  } else if (e.data.type === 'quiz-scroll' && typeof e.data.top === 'number') {
+    // The quiz asks us to scroll a target (offset within the iframe) into
+    // view. Allowance keeps it clear of the sticky site header.
+    var headerAllowance = 96;
+    var frameTop = f.getBoundingClientRect().top + window.scrollY;
+    var elTop = frameTop + e.data.top;
+    var elBottom = elTop + (e.data.height || 0);
+    var viewTop = window.scrollY + headerAllowance;
+    var viewBottom = window.scrollY + window.innerHeight;
+    if (elTop >= viewTop && elBottom <= viewBottom) return; // already fully visible
+    var target = Math.max(0, elTop - headerAllowance);
+    if (Math.abs(window.scrollY - target) < 8) return;
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({top: target, behavior: reduce ? 'auto' : 'smooth'});
   }
 });
 </script>
