@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Free Excel Keyboard Shortcuts Cheat Sheet | Excel with Eddie"
-description: "Download the free Excel with Eddie keyboard shortcuts cheat sheet and learn practical Excel shortcuts for navigation, formatting, formulas, Power Query, and more."
+description: "Download the free Excel keyboard shortcuts cheat sheet: practical shortcuts for navigation, formatting, formulas, Power Query, and everyday work."
 permalink: /free-excel-keyboard-shortcuts/
 ---
 
