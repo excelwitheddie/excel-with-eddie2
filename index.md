@@ -105,7 +105,6 @@ body_class: home
   <ul style="list-style:none;padding:0;margin:20px 0;font-size:1.15rem;">
     <li><strong>$60</strong> — Quick Spreadsheet Fix (1-hour consultation)</li>
     <li><strong>$155</strong> — Custom Dashboard or Automation Setup (3-session package)</li>
-    <li><strong>$475</strong> — Full Reporting System Build (5-session program)</li>
   </ul>
 
   <a href="/services" class="cta-btn">Request a Service</a>
