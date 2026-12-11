@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Spreadsheet Received
+description: "Your spreadsheet was received. Eddie will review it and reply by email with structured feedback, improvement suggestions, and clear next steps."
 permalink: /thanks-review/
 sitemap: false
 ---

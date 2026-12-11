@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Services
+description: "Excel tutoring and spreadsheet help with clear pricing: one-on-one sessions, session packs, and practical help tailored to your workbook and goals."
 ---
 
 <!-- ========================= -->

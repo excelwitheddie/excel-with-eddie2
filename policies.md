@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Policies & Disclaimers
+description: "Excel with Eddie policies: payment, cancellation and rescheduling rules, privacy, and disclaimers for online Excel tutoring and spreadsheet help sessions."
 ---
 
 # Policies & Disclaimers
