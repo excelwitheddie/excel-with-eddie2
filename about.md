@@ -1,6 +1,7 @@
 ---
 layout: default
 title: About
+description: "Meet Eddie Hodges, the Houma, Louisiana Excel tutor behind Excel with Eddie: 20+ years of spreadsheet experience, an MBA, and plain-English help online."
 ---
 
 <!-- ========================= -->
