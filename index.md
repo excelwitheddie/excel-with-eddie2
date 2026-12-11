@@ -1,4 +1,3 @@
-
 ---
 layout: default
 title: "Excel with Eddie | Reliable Spreadsheet Solutions"
