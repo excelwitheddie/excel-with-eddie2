@@ -1,15 +1,106 @@
-<script type='application/ld+json'>
+<script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "EducationService",
-  "name": "Excel with Eddie",
-  "url": "https://www.excelwitheddie.com",
-  "logo": "https://www.excelwitheddie.com/assets/images/excelwitheddie2.svg",
-  "description": "Personalized Microsoft Excel tutoring including formulas, PivotTables, dashboards, and automation.",
-  "contactPoint": {
-    "@type": "ContactPoint",
-    "email": "eddie@excelwitheddie.com",
-    "contactType": "customer support"
-  }
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": "https://excelwitheddie.com/#business",
+      "name": "Excel with Eddie",
+      "url": "https://excelwitheddie.com/",
+      "logo": "https://excelwitheddie.com/assets/images/eddie.logo.main.new.png",
+      "image": "https://excelwitheddie.com/assets/images/logo-hero.png",
+      "description": "Veteran-owned Excel tutoring and spreadsheet consulting based in Houma, Louisiana, working with clients online everywhere. One-on-one Excel tutoring, spreadsheet repair, dashboard development, reporting automation, and spreadsheet optimization.",
+      "email": "eddie@excelwitheddie.com",
+      "founder": {
+        "@type": "Person",
+        "name": "Eddie Hodges"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Houma",
+        "addressRegion": "LA",
+        "addressCountry": "US"
+      },
+      "areaServed": [
+        {
+          "@type": "City",
+          "name": "Houma",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Louisiana"
+          }
+        },
+        {
+          "@type": "Country",
+          "name": "United States"
+        }
+      ],
+      "priceRange": "$60-$475",
+      "serviceType": [
+        "Excel tutoring",
+        "Spreadsheet consulting",
+        "Spreadsheet repair",
+        "Excel dashboard development",
+        "Reporting automation"
+      ],
+      "sameAs": [
+        "https://www.linkedin.com/in/excelwitheddie/",
+        "https://www.tiktok.com/@excelwitheddie",
+        "https://www.instagram.com/excelwitheddie/",
+        "https://facebook.com/excelwitheddie",
+        "https://www.youtube.com/@excelwitheddie",
+        "https://www.threads.com/@excelwitheddie"
+      ],
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "One-on-one Excel sessions (60 minutes, online via Google Meet)",
+        "itemListElement": [
+          {
+            "@type": "Offer",
+            "name": "Excel Session - Single",
+            "price": "60",
+            "priceCurrency": "USD",
+            "url": "https://excelwitheddie.com/book",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "One 60-minute one-on-one Excel tutoring session, online via Google Meet"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Excel Sessions - 3-Pack",
+            "price": "155",
+            "priceCurrency": "USD",
+            "url": "https://excelwitheddie.com/book",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Three 60-minute one-on-one Excel tutoring sessions, online via Google Meet"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Excel Sessions - 10-Pack",
+            "price": "475",
+            "priceCurrency": "USD",
+            "url": "https://excelwitheddie.com/book",
+            "itemOffered": {
+              "@type": "Service",
+              "name": "Ten 60-minute one-on-one Excel tutoring sessions, online via Google Meet"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://excelwitheddie.com/#website",
+      "name": "Excel with Eddie",
+      "url": "https://excelwitheddie.com/",
+      "inLanguage": "en-US",
+      "publisher": {
+        "@id": "https://excelwitheddie.com/#business"
+      }
+    }
+  ]
 }
 </script>
