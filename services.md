@@ -37,11 +37,12 @@ description: "Excel tutoring and spreadsheet help with clear pricing: one-on-one
       <li>Beginner to advanced lessons</li>
       <li>Hands-on, practical learning</li>
     </ul>
-    <a href="/book" class="service-btn">Book Now</a>
+    <a href="https://cal.com/excelwitheddie/single-session" class="service-btn">Book Now</a>
   </div>
 
   <!-- 3-Session Package -->
   <div class="service-card featured">
+    <p style="display:inline-block; background:#0e7a66; color:#fff; font-size:0.8rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; padding:4px 14px; border-radius:999px; margin:0 0 10px;">Most Popular</p>
     <h3>3-Session Package</h3>
     <p class="price">$155 / 3 hours</p>
     <ul style="text-align:left; margin:0 auto; max-width:240px;">
@@ -49,7 +50,7 @@ description: "Excel tutoring and spreadsheet help with clear pricing: one-on-one
       <li>Structured skill-building</li>
       <li>3 one-hour sessions or two 1.5-hour sessions</li>
     </ul>
-    <a href="/book" class="service-btn">Most Popular</a>
+    <a href="https://cal.com/excelwitheddie/3-session-pack" class="service-btn">Book Now</a>
   </div>
 
   <!-- 10-Session Bundle -->
@@ -61,7 +62,7 @@ description: "Excel tutoring and spreadsheet help with clear pricing: one-on-one
       <li>Deep Excel mastery</li>
       <li>Ten 1-hour sessions or 5 two-hour sessions</li>
     </ul>
-    <a href="/book" class="service-btn">Book Now</a>
+    <a href="https://cal.com/excelwitheddie/10-session-bundle" class="service-btn">Book Now</a>
   </div>
 
 </section>
