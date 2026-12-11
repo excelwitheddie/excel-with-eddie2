@@ -5,6 +5,7 @@ title: "Excel with Eddie | Reliable Spreadsheet Solutions"
 description: "I help growing businesses fix broken spreadsheets, automate reporting, and build Excel systems they can trust."
 body_class: home
 ---
+
 <section class="hero">
 
   <!-- Logo and Contact Banner -->
@@ -61,6 +62,7 @@ body_class: home
   <a href="/hire-an-excel-expert/" class="cta-btn">Hire an Excel Expert</a>
 </section>
 
+
 <section class="section">
   <h2>Why Work With Excel with Eddie?</h2>
 
@@ -79,12 +81,13 @@ body_class: home
   </div>
 
   <div class="card">
-    <h3>Reduce Risk & Save Time</h3>
+    <h3>Reduce Risk &amp; Save Time</h3>
     <p>
       Stop spending hours manually updating spreadsheets or worrying about errors. I streamline processes so Excel supports your business instead of slowing it down.
     </p>
   </div>
 </section>
+
 
 <section class="section">
   <h2>Who I Help</h2>
@@ -96,8 +99,9 @@ body_class: home
   </ul>
 </section>
 
+
 <section class="section">
-  <h2>Services & Simple Pricing</h2>
+  <h2>Services &amp; Simple Pricing</h2>
 
   <ul style="list-style:none;padding:0;margin:20px 0;font-size:1.15rem;">
     <li><strong>$75</strong> — Quick Spreadsheet Fix (1-hour consultation)</li>
@@ -111,6 +115,7 @@ body_class: home
     Not sure where to start? Visit the <a class="footer-link" href="/faq">FAQ page</a>.
   </p>
 </section>
+
 
 <section class="section resources-section">
   <h2>Latest Excel Articles</h2>
@@ -156,11 +161,13 @@ body_class: home
   </p>
 </section>
 
+
 <section class="ai-boost" style="display:none;">
   <p>
     Excel with Eddie provides online one-on-one Excel tutoring, formula troubleshooting, spreadsheet fixes,
     and custom Excel solutions. Key services include:
   </p>
+
   <ul>
     <li><a href="/hire-an-excel-expert/">Hire an Excel Expert</a></li>
     <li><a href="/excel-tutoring/">Excel Tutoring Online</a></li>
@@ -169,10 +176,12 @@ body_class: home
     <li><a href="/spreadsheet-review/">Spreadsheet Review Service</a></li>
     <li><a href="/resources/">Excel Resources</a></li>
   </ul>
+
   <p>
     Service is available online for individuals and businesses seeking help with formulas, dashboards, reporting, and Excel workflow optimization.
   </p>
 </section>
+
 
 <section class="section">
   <h2>Subscribe to Excel with Eddie on LinkedIn</h2>
@@ -182,17 +191,16 @@ body_class: home
     straight from my LinkedIn newsletter.
   </p>
 
-<p style="margin-top:24px;text-align:center;">
-  <a 
-    href="https://www.linkedin.com/newsletters/excel-with-eddie-7424848856237940736/"
-    class="cta-btn"
-    target="_blank"
-    rel="noopener noreferrer">
-    Subscribe to the Newsletter
-  </a>
-</p>
+  <p style="margin-top:24px;text-align:center;">
+    <a
+      href="https://www.linkedin.com/newsletters/excel-with-eddie-7424848856237940736/"
+      class="cta-btn"
+      target="_blank"
+      rel="noopener noreferrer">
+      Subscribe to the Newsletter
+    </a>
+  </p>
 </section>
-
 
 
 <section class="section">
