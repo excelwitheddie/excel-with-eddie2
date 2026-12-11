@@ -77,7 +77,7 @@ title: About
   <h2>A Bit About Me</h2>
 
   <img
-    src="/assets/images/eddie.logo.desk.png"
+    src="/assets/images/eddie.logo.desk.png" width="358" height="360" loading="lazy"
     alt="Excel with Eddie at desk"
     class="about-me-image"
   >
