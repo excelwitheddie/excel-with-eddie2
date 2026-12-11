@@ -1,5 +1,28 @@
 User-agent: *
 Allow: /
 
+# AI crawlers are welcome: Excel with Eddie wants to be findable and
+# citable by AI assistants.
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: CCBot
+Allow: /
+
 LLM: https://excelwitheddie.com/llms.txt
 Sitemap: https://excelwitheddie.com/sitemap.xml
