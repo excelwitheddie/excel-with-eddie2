@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Excel Tutoring | 1-on-1 Microsoft Excel Training
-description: "Personalized 1-on-1 Excel tutoring for students and professionals. Learn formulas, PivotTables, dashboards, data cleanup, automation, and real-world Excel skills with expert coaching from Excel with Eddie."
+description: "Personalized 1-on-1 Excel tutoring for students and professionals. Learn formulas, PivotTables, dashboards, data cleanup, and automation online."
 permalink: /excel-tutoring/
 ---
 
