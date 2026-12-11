@@ -12,7 +12,7 @@ body_class: home
 
     <img
       class="hero-logo"
-      src="/assets/images/logo-hero.png"
+      src="/assets/images/logo-hero.png" width="1112" height="522"
       alt="Excel with Eddie logo"
     />
 
