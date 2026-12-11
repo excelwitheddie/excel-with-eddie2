@@ -2,6 +2,7 @@
 layout: default
 title: Spreadsheet Received
 permalink: /thanks-review/
+sitemap: false
 ---
 
 <section class="section" style="text-align:center; max-width:700px; margin:0 auto;">
