@@ -411,6 +411,24 @@
   var quizApp=document.getElementById('quiz-app');
   var dataWrap=document.getElementById('data-wrap');
   var resizeFrame=0,resizePaused=false;
+  // Quiz results logging: paste the Google Apps Script web app URL here (it ends in /exec).
+  var APPS_SCRIPT_URL='YOUR_APPS_SCRIPT_WEB_APP_URL';
+  function logQuizResult(){
+    try{
+      if(!APPS_SCRIPT_URL||APPS_SCRIPT_URL.indexOf('YOUR_')===0)return;
+      fetch(APPS_SCRIPT_URL,{
+        method:'POST',
+        mode:'no-cors',
+        keepalive:true,
+        headers:{'Content-Type':'text/plain'},
+        body:JSON.stringify({
+          tier:state().name,
+          score:state().solved.filter(Boolean).length,
+          total:questions().length
+        })
+      }).catch(function(){});
+    }catch(e){}
+  }
 
   function postQuizHeight(){
     if(resizePaused)return;
@@ -663,7 +681,7 @@
   function next(){
     if(current<questions().length-1){go(current+1);return;}
     if(!state().solved.every(Boolean)){var done=state().solved.filter(Boolean).length;showFeedback('neutral','Complete all '+questions().length+' challenges','You have solved '+done+' of '+questions().length+'. Use the challenge list to return to anything unfinished.');return;}
-    quizView.style.display='none';completion.className='completion show';var completionCopy={basic:'You handled the four core summary functions and calculated unit cost with a direct cell formula.',intermediate:'You used criteria, averages, and multiple conditions—the core moves behind a lot of real reporting work.',advanced:'You built dynamic arrays, nested logic, and a modern lookup—the formula toolkit behind serious Excel models.'};document.getElementById('completion-title').textContent=state().name+' assessment complete.';document.getElementById('completion-copy').textContent=completionCopy[currentTier];scheduleQuizResize();
+    quizView.style.display='none';completion.className='completion show';var completionCopy={basic:'You handled the four core summary functions and calculated unit cost with a direct cell formula.',intermediate:'You used criteria, averages, and multiple conditions—the core moves behind a lot of real reporting work.',advanced:'You built dynamic arrays, nested logic, and a modern lookup—the formula toolkit behind serious Excel models.'};document.getElementById('completion-title').textContent=state().name+' assessment complete.';document.getElementById('completion-copy').textContent=completionCopy[currentTier];scheduleQuizResize();logQuizResult();
   }
   document.getElementById('run').addEventListener('click',check);
   formula.addEventListener('focus',pauseQuizResize);
