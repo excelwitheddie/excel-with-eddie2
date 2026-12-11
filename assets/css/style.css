@@ -79,6 +79,36 @@ img {
   color: var(--blue);
 }
 
+/* Book Now button in the header nav (header bg is the same green,
+   so the white border is what makes it read as a button) */
+.main-nav {
+  align-items: center;
+}
+
+.nav-book-btn {
+  background: #0e7a66;
+  color: white;
+  border: 2px solid white;
+  border-radius: 8px;
+  padding: 6px 18px;
+  white-space: nowrap;
+}
+
+.nav-book-btn:hover {
+  background: var(--green-hover);
+  color: white;
+}
+
+.mobile-book-btn {
+  background: white;
+  color: #0e7a66;
+  font-weight: 700;
+  text-align: center;
+  border-radius: 8px;
+  margin: 10px 0;
+  padding: 12px 0;
+}
+
 /* Mobile Nav */
 .mobile-menu-btn {
   display: none;
@@ -1298,4 +1328,10 @@ transform:translateY(0);
     flex: none;
   }
 
+}
+
+/* Booking page: single 1-on-1 card, centered and width-constrained */
+.book-grid {
+  max-width: 640px;
+  margin: 0 auto;
 }

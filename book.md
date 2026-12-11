@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Book Excel Tutoring | Excel with Eddie
-description: Book personalized Excel tutoring sessions. One-on-one or small group Excel help for beginners and intermediate users.
+description: Book personalized one-on-one Excel tutoring sessions for beginners and intermediate users.
 ---
 
 <section class="section">
@@ -40,23 +40,6 @@ description: Book personalized Excel tutoring sessions. One-on-one or small grou
         automatically. Full refund or free reschedule with 24+ hours notice.
         See the <a href="/policies.html">cancellation policy</a>.
       </p>
-    </div>
-
-    <!-- SMALL GROUP -->
-    <div class="book-card">
-      <h2>Small Group Sessions (2–4 people)</h2>
-
-      <div class="price-lines">
-        <p><strong>$75</strong> — 1-hour session (Basic or Intermediate)</p>
-        <p><strong>$200</strong> — 3× 1-hour sessions or 2× 1.5-hour sessions</p>
-      </div>
-
-      <p class="card-note">
-        Perfect for coworkers, classmates, or teams who want to learn together.
-        Group sessions are customized to shared goals and skill levels.
-      </p>
-
-      <a href="/contact" class="service-btn">Request a Group Session</a>
     </div>
 
   </div>

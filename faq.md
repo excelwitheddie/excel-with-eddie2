@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Excel Tutoring FAQ
-description: "Answers about Excel with Eddie tutoring, spreadsheet help, pricing, Google Meet sessions, small group tutoring, and personalized Excel support."
+description: "Answers about Excel with Eddie tutoring, spreadsheet help, pricing, Google Meet sessions, and personalized Excel support."
 permalink: /faq/
 ---
 
@@ -56,19 +56,7 @@ permalink: /faq/
     </p>
   </div>
 
-  <div class="card">
-    <h2 style="margin-top:0;">Do you offer small group Excel tutoring?</h2>
-    <p>
-      Yes. I offer small group sessions for <strong>2–4 people</strong>. These are great for coworkers, students, friends, or teams who want to learn together.
-    </p>
-  </div>
 
-  <div class="card">
-    <h2 style="margin-top:0;">How much do small group sessions cost?</h2>
-    <p>
-      Small group sessions are <strong>$75 for one hour</strong>. There’s also a bundle option: <strong>$200</strong> for either <strong>3× 1-hour sessions</strong> or <strong>2× 1.5-hour sessions</strong>.
-    </p>
-  </div>
 
   <div class="card">
     <h2 style="margin-top:0;">How is this different from YouTube or a course?</h2>
@@ -164,22 +152,6 @@ permalink: /faq/
       "acceptedAnswer": {
         "@type": "Answer",
         "text": "Excel with Eddie teaches beginner, intermediate, and advanced Excel users."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "Do you offer small group Excel tutoring?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Yes. Excel with Eddie offers small group Excel tutoring for 2 to 4 people."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "How much do small group sessions cost?",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "Small group sessions are $75 for one hour. A bundle option is $200 for either three 1-hour sessions or two 1.5-hour sessions."
       }
     },
     {
