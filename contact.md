@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Contact Eddie
+description: "Contact Eddie Hodges in Houma, Louisiana for one-on-one Excel tutoring, spreadsheet fixes, or questions about booking a session online from anywhere."
 permalink: /contact/
 ---
 
