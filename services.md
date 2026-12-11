@@ -30,6 +30,7 @@ description: "Excel tutoring and spreadsheet help with clear pricing: one-on-one
 
   <!-- Single Session -->
   <div class="service-card">
+    <p aria-hidden="true" style="display:inline-block; font-size:0.8rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; padding:4px 14px; margin:0 0 10px; visibility:hidden;">Most Popular</p>
     <h3>Single Session</h3>
     <p class="price">$60 / 1 hour</p>
     <ul style="text-align:left; margin:0 auto; max-width:240px;">
@@ -55,6 +56,7 @@ description: "Excel tutoring and spreadsheet help with clear pricing: one-on-one
 
   <!-- 10-Session Bundle -->
   <div class="service-card">
+    <p aria-hidden="true" style="display:inline-block; font-size:0.8rem; font-weight:700; letter-spacing:0.04em; text-transform:uppercase; padding:4px 14px; margin:0 0 10px; visibility:hidden;">Most Popular</p>
     <h3>10-Session Bundle</h3>
     <p class="price">$475 / 10 hours</p>
     <ul style="text-align:left; margin:0 auto; max-width:240px;">
