@@ -24,7 +24,7 @@ title: About
     <!-- LEFT: Eddie Character -->
     <div class="about-image">
     <img
-      src="/assets/images/eddie.logo.about.png"
+      src="/assets/images/eddie.logo.about.png" width="700" height="617" loading="lazy"
       alt="Excel With Eddie Dashboard"
       style="display:block; width:100%; max-width:350px; margin:0 auto;"
     >
