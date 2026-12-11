@@ -22,7 +22,7 @@ body_class: home
       aria-label="Contact Eddie now for Excel help"
     >
       <img
-        src="/assets/images/cta-banner-stuck-in-excel.png"
+        src="/assets/images/cta-banner-stuck-in-excel.png" width="2400" height="596"
         alt="Stuck in Excel? Let's get it fixed fast. Click to Contact Eddie Now!"
       />
     </a>
