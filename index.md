@@ -116,51 +116,6 @@ body_class: home
 </section>
 
 
-<section class="section resources-section">
-  <h2>Latest Excel Articles</h2>
-
-  <div class="resource-grid">
-
-    <a class="resource-card" href="/resources/how-to-use-xlookup/">
-      <div class="resource-card-content">
-        <span class="resource-category">Formula Help</span>
-        <h3>How Do I Use XLOOKUP?</h3>
-        <p>3 minute read</p>
-      </div>
-    </a>
-
-    <a class="resource-card" href="/resources/how-to-use-sumifs/">
-      <div class="resource-card-content">
-        <span class="resource-category">Formula Help</span>
-        <h3>How Do I Use SUMIFS?</h3>
-        <p>4 minute read</p>
-      </div>
-    </a>
-
-    <a class="resource-card" href="/resources/how-to-use-filter/">
-      <div class="resource-card-content">
-        <span class="resource-category">Formula Help</span>
-        <h3>How Do I Use FILTER?</h3>
-        <p>5 minute read</p>
-      </div>
-    </a>
-
-    <a class="resource-card" href="/resources/fix-na-errors/">
-      <div class="resource-card-content">
-        <span class="resource-category">Formula Help</span>
-        <h3>How Do I Fix #N/A Errors?</h3>
-        <p>4 minute read</p>
-      </div>
-    </a>
-
-  </div>
-
-  <p style="margin-top:24px;text-align:center;">
-    <a href="/resources/" class="cta-btn">View All Excel Resources</a>
-  </p>
-</section>
-
-
 <section class="ai-boost" style="display:none;">
   <p>
     Excel with Eddie provides online one-on-one Excel tutoring, formula troubleshooting, spreadsheet fixes,
