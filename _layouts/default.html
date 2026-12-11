@@ -7,7 +7,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<title>{{ page.title }} | Excel with Eddie</title>
+{% if page.title contains "Excel with Eddie" %}<title>{{ page.title }}</title>{% else %}<title>{{ page.title }} | Excel with Eddie</title>{% endif %}
 
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-7VLV7WNH6Z"></script>
