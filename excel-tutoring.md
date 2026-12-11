@@ -141,5 +141,5 @@ permalink: /excel-tutoring/
 <hr style="margin:40px auto; max-width:700px;">
 
 <section style="max-width:900px; margin:0 auto; text-align:center;">
-  <p><strong>Serving students and professionals across the U.S. (based in [Your City, State])</strong></p>
+  <p><strong>Serving students and professionals across the U.S. (based in Houma, Louisiana)</strong></p>
 </section>
