@@ -25,7 +25,7 @@ description: "Meet Eddie Hodges, the Houma, Louisiana Excel tutor behind Excel w
     <!-- LEFT: Eddie Character -->
     <div class="about-image">
     <img
-      src="/assets/images/eddie.logo.about.png"
+      src="/assets/images/eddie.logo.about.png" width="700" height="617" loading="lazy"
       alt="Excel With Eddie Dashboard"
       style="display:block; width:100%; max-width:350px; margin:0 auto;"
     >
@@ -78,7 +78,7 @@ description: "Meet Eddie Hodges, the Houma, Louisiana Excel tutor behind Excel w
   <h2>A Bit About Me</h2>
 
   <img
-    src="/assets/images/eddie.logo.desk.png"
+    src="/assets/images/eddie.logo.desk.png" width="358" height="360" loading="lazy"
     alt="Excel with Eddie at desk"
     class="about-me-image"
   >

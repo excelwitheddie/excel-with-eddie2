@@ -10,7 +10,7 @@ permalink: /contact/
     <h1>Contact Eddie</h1>
 
     <img
-      src="/assets/images/eddie.logo.main.new.png"
+      src="/assets/images/eddie.logo.main.new.png" width="440" height="545" loading="lazy"
       alt="Excel with Eddie logo"
       class="contact-eddie-img"
     >
