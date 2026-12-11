@@ -15,90 +15,53 @@ title: Services
 </section>
 
 <!-- ========================= -->
-<!-- SERVICE CARDS -->
+<!-- PRICING -->
 <!-- ========================= -->
-<section class="services-grid" style="text-align:center; margin-top:40px;">
-
-  <!-- Beginner -->
-  <div class="service-card">
-    <img src="{{ '/assets/icons/beginner.svg' | relative_url }}" alt="Beginner icon" style="height:70px;margin-bottom:20px;">
-    <h2>Beginner Excel Training</h2>
-    <p>
-      Learn the fundamentals of Excel.  
-      Gain confidence with formulas, formatting, charts, tables, and everyday tasks.
-    </p>
-    <a href="/book" class="service-btn">Book a Session</a>
-  </div>
-
-  <!-- Intermediate -->
-  <div class="service-card">
-    <img src="{{ '/assets/icons/intermediate.svg' | relative_url }}" alt="Intermediate icon" style="height:70px;margin-bottom:20px;">
-    <h2>Intermediate Excel Skills</h2>
-    <p>
-      Take your Excel skills to the next level.  
-      Master PivotTables, XLOOKUP, data cleanup, workflows, and automation basics.
-    </p>
-    <a href="/book" class="service-btn">Book a Session</a>
-  </div>
-
-  <!-- Advanced -->
-  <div class="service-card">
-    <img src="{{ '/assets/icons/advanced.svg' | relative_url }}" alt="Advanced icon" style="height:70px;margin-bottom:20px;">
-    <h2>Advanced Excel Coaching</h2>
-    <p>
-      Deep-dive into dashboards, advanced formulas, macros, automations,  
-      and data modeling for professional-level Excel mastery.
-    </p>
-    <a href="/book" class="service-btn">Book a Session</a>
-  </div>
-
+<section style="text-align:center; margin-top:40px;">
+  <h2>Pricing</h2>
+  <p>Clear, simple pricing — no commitments or hidden fees.</p>
 </section>
 
 <!-- ========================= -->
-<!-- PRICING -->
+<!-- SERVICE CARDS (pricing tiers) -->
 <!-- ========================= -->
-<section class="pricing-section" style="text-align:center; margin-top:60px;">
-  <h2>Pricing</h2>
-  <p>Clear, simple pricing — no commitments or hidden fees.</p>
+<section class="services-grid" style="text-align:center; margin-top:40px;">
 
-  <div class="pricing-grid">
-
-    <!-- Single Session -->
-    <div class="pricing-card">
-      <h3>Single Session</h3>
-      <p class="price">$60 / 1 hour</p>
-      <ul style="text-align:left; margin:0 auto; max-width:240px;">
-        <li>Personalized 1-on-1 training</li>
-        <li>Beginner to advanced lessons</li>
-        <li>Hands-on, practical learning</li>
-      </ul>
-      <a href="/book" class="price-btn">Book Now</a>
-    </div>
-
-    <!-- 3-Session Package -->
-    <div class="pricing-card featured">
-      <h3>3-Session Package</h3>
-      <p class="price">$155 / 3 hours</p>
-      <ul style="text-align:left; margin:0 auto; max-width:240px;">
-        <li>Save $25 total</li>
-        <li>Structured skill-building</li>
-        <li>3 one-hour sessions or two 1.5-hour sessions</li>
-      </ul>
-      <a href="/book" class="price-btn">Most Popular</a>
-    </div>
-
-    <!-- 10-Session Bundle -->
-    <div class="pricing-card">
-      <h3>10-Session Bundle</h3>
-      <p class="price">$475 / 10 hours</p>
-      <ul style="text-align:left; margin:0 auto; max-width:240px;">
-        <li>Save $125 total</li>
-        <li>Deep Excel mastery</li>
-        <li>Ten 1-hour sessions or 5 two-hour sessions</li>
-      </ul>
-      <a href="/book" class="price-btn">Book Now</a>
-    </div>
-
+  <!-- Single Session -->
+  <div class="service-card">
+    <h3>Single Session</h3>
+    <p class="price">$60 / 1 hour</p>
+    <ul style="text-align:left; margin:0 auto; max-width:240px;">
+      <li>Personalized 1-on-1 training</li>
+      <li>Beginner to advanced lessons</li>
+      <li>Hands-on, practical learning</li>
+    </ul>
+    <a href="/book" class="service-btn">Book Now</a>
   </div>
+
+  <!-- 3-Session Package -->
+  <div class="service-card featured">
+    <h3>3-Session Package</h3>
+    <p class="price">$155 / 3 hours</p>
+    <ul style="text-align:left; margin:0 auto; max-width:240px;">
+      <li>Save $25 total</li>
+      <li>Structured skill-building</li>
+      <li>3 one-hour sessions or two 1.5-hour sessions</li>
+    </ul>
+    <a href="/book" class="service-btn">Most Popular</a>
+  </div>
+
+  <!-- 10-Session Bundle -->
+  <div class="service-card">
+    <h3>10-Session Bundle</h3>
+    <p class="price">$475 / 10 hours</p>
+    <ul style="text-align:left; margin:0 auto; max-width:240px;">
+      <li>Save $125 total</li>
+      <li>Deep Excel mastery</li>
+      <li>Ten 1-hour sessions or 5 two-hour sessions</li>
+    </ul>
+    <a href="/book" class="service-btn">Book Now</a>
+  </div>
+
 </section>
 
