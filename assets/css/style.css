@@ -367,6 +367,8 @@ img {
 }
 
 .service-btn {
+  display: inline-block;
+  margin-top: 20px;
   background: var(--blue);
   color: white;
   padding: 12px 22px;
