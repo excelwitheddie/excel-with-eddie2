@@ -5,21 +5,28 @@ description: "Download the free Excel keyboard shortcuts cheat sheet: practical 
 permalink: /free-excel-keyboard-shortcuts/
 ---
 
-# Free Excel Keyboard Shortcuts Cheat Sheet
+<section class="section" style="max-width:760px;">
 
-## Stop reaching for the mouse every five seconds.
+<h1 style="text-align:center;">Free Excel Keyboard Shortcuts Cheat Sheet</h1>
 
-Download the **Excel with Eddie Keyboard Shortcuts Cheat Sheet** and start working faster in Excel.
+<h2 style="text-align:center;">Stop reaching for the mouse every five seconds.</h2>
 
-This free guide includes shortcuts for:
+<p style="text-align:center; font-size:1.1rem;">
+Download the <strong>Excel with Eddie Keyboard Shortcuts Cheat Sheet</strong>
+and start working faster in Excel.
+</p>
 
-- Everyday Excel tasks
-- Navigation and selection
-- Editing and formatting
-- Formulas and data
-- Power-user tools
-- Power Query
-- Eddie's shortcuts to memorize first
+<p style="margin-top:30px;">This free guide includes shortcuts for:</p>
+
+<ul>
+  <li>Everyday Excel tasks</li>
+  <li>Navigation and selection</li>
+  <li>Editing and formatting</li>
+  <li>Formulas and data</li>
+  <li>Power-user tools</li>
+  <li>Power Query</li>
+  <li>Eddie's shortcuts to memorize first</li>
+</ul>
 
 <form
   class="contact-form"
@@ -47,18 +54,20 @@ This free guide includes shortcuts for:
   </p>
 </form>
 
-## Learn a few at a time
+<h2 style="margin-top:40px;">Learn a few at a time</h2>
 
-You do not need to memorize every shortcut at once.
+<p>You do not need to memorize every shortcut at once.</p>
 
-Pick three shortcuts, use them until they become automatic, then add a few more.
+<p>Pick three shortcuts, use them until they become automatic, then add a few more.</p>
 
-That is how you gradually stop clicking through menus and start flying through Excel.
+<p>That is how you gradually stop clicking through menus and start flying through Excel.</p>
 
-## Need help with Excel?
+<h2 style="margin-top:40px;">Need help with Excel?</h2>
 
-I also offer one-on-one Excel tutoring and spreadsheet help for students and professionals.
+<p>I also offer one-on-one Excel tutoring and spreadsheet help for students and professionals.</p>
 
-<a href="/book" class="btn">
-Book an Excel Session
-</a>
+<p style="margin-top:20px;">
+<a href="/book" class="btn">Book an Excel Session</a>
+</p>
+
+</section>
