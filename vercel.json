@@ -1,7 +1,0 @@
-{
-  "functions": {
-    "api/chatbase-excel.js": {
-      "runtime": "nodejs@18.x"
-    }
-  }
-}
