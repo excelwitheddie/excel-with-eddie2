@@ -49,11 +49,6 @@
 
 <style>
 
-/* Hide Chatbase default bubble */
-#chatbase-bubble-button{
-display:none !important;
-}
-
 /* ExcelBot launcher */
 
 #excelbot-launcher{
@@ -162,46 +157,8 @@ transform:translateY(0);
 
 </div>
 
-<!-- Chatbase Embed -->
-
-<script>
-(function(){
-
-if(!window.chatbase || window.chatbase("getState")!=="initialized"){
-
-window.chatbase=(...arguments)=>{
-if(!window.chatbase.q){window.chatbase.q=[]}
-window.chatbase.q.push(arguments)
-};
-
-window.chatbase=new Proxy(window.chatbase,{
-get(target,prop){
-if(prop==="q"){return target.q}
-return(...args)=>target(prop,...args)
-}
-});
-
-}
-
-const onLoad=function(){
-
-const script=document.createElement("script");
-script.src="https://www.chatbase.co/embed.min.js";
-script.id="fkoCrz6CxwPiJEIGA1u3B";
-script.domain="www.chatbase.co";
-
-document.body.appendChild(script);
-
-};
-
-if(document.readyState==="complete"){
-onLoad();
-}else{
-window.addEventListener("load",onLoad);
-}
-
-})();
-</script>
+<!-- ExcelBot widget -->
+<script src="/assets/js/excelbot.js" defer></script>
 
 <!-- Bot Interaction -->
 
@@ -218,7 +175,7 @@ const excelMessages=[
 "Stuck in Excel? I can help.",
 "Want to automate a spreadsheet?",
 "Need an Excel shortcut?",
-"Upload a file and I’ll review it."
+"Ask me about a formula that's fighting you."
 ];
 
 function showExcelTip(){
@@ -241,8 +198,8 @@ bot.addEventListener("click",function(){
 
 bubble.classList.remove("show");
 
-if(window.chatbase){
-window.chatbase("open");
+if(window.ExcelBot){
+window.ExcelBot.open();
 }
 
 });
