@@ -78,9 +78,10 @@ description: "Meet Eddie Hodges, the Houma, Louisiana Excel tutor behind Excel w
   <h2>A Bit About Me</h2>
 
   <img
-    src="/assets/images/eddie.logo.desk.png" width="358" height="360" loading="lazy"
-    alt="Excel with Eddie at desk"
+    src="/assets/images/eddie-navy-veteran-about.jpg" width="1760" height="1200" loading="lazy"
+    alt="Eddie Hodges, disabled Navy veteran, MBA, Six Sigma Black Belt, with 20+ years of experience"
     class="about-me-image"
+    style="max-width:720px;"
   >
 
   <p>
