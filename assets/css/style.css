@@ -627,10 +627,6 @@ img {
   transform: translateY(0);
 }
 
-/* Hide only the default Chatbase bubble */
-#chatbase-bubble-button {
-display:none !important;
-}
 /* ExcelBot Speech Bubble */
 
 .excelbot-bubble{
